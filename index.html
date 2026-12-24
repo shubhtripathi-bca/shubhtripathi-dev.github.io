@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubh Tripathi | Software & AI Tools Developer</title>
+  <style>
+    :root {
+      --bg: #080c14;
+      --card: #111827;
+      --card-hover: #161f33;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --green: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Top Status Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    /* Hero Section */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 32px;
+      padding: 40px 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 28px;
+    }
+
+    .avatar {
+      width: 155px;
+      height: 155px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.15);
+      flex-shrink: 0;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.15rem;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #1a2234;
+      transition: 0.2s ease;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #080c14;
+      border-color: var(--accent);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    /* Quick Highlights */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .stat-card h3 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .stat-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Skills */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Projects Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.2s ease;
+    }
+
+    .card:hover {
+      background: var(--card-hover);
+      border-color: #334155;
+      transform: translateY(-2px);
+    }
+
+    .card .tag {
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .tech-line {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.83rem;
+      padding: 22px 0 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .btn-row {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <span><strong>SHUBH.DEV</strong></span>
+      <span class="status-badge"><span class="dot"></span> Open to Internships & Tech Projects</span>
+    </div>
+
+    <!-- Hero -->
+    <header>
+      <img src="photo.jpg" alt="Shubh Tripathi" class="avatar" />
+      <div class="hero-text">
+        <h1>Shubh Tripathi</h1>
+        <div class="subtitle">BCA Undergraduate • Web & AI Tools Developer</div>
+        <p>
+          I build fast, practical, and privacy-first web utilities designed to solve everyday business and productivity challenges. My focus is clean frontend engineering, problem-solving, and scalable zero-cost deployment.
+        </p>
+        <div class="btn-row">
+          <a href="#projects" class="btn primary">Explore Projects & Tools</a>
+          <a href="https://www.linkedin.com/in/shubh-tripathi-639655412" target="_blank" class="btn">LinkedIn</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Engineering Mindset -->
+    <div class="highlights">
+      <div class="stat-card">
+        <h3>Privacy-First Architecture</h3>
+        <p>Client-side processing wherever possible so user files and data stay on the device.</p>
+      </div>
+      <div class="stat-card">
+        <h3>Real-World Utility</h3>
+        <p>Focused on practical tools and clean workflows built for real users.</p>
+      </div>
+      <div class="stat-card">
+        <h3>Scalable Free Stack</h3>
+        <p>Deployed with HTTPS using GitHub, Netlify, Cloudflare, and Render.</p>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills">
+        <span class="chip">C Programming</span>
+        <span class="chip">Java</span>
+        <span class="chip">Python</span>
+        <span class="chip">SQL</span>
+        <span class="chip">HTML5 / CSS3 / JavaScript</span>
+        <span class="chip">Git & GitHub</span>
+        <span class="chip">Netlify / Render / Cloudflare</span>
+        <span class="chip">CorelDRAW / Canva / Photoshop</span>
+      </div>
+    </section>
+
+    <!-- Projects & AI Hub -->
+    <section id="projects">
+      <h2>Projects & AI Tools Hub</h2>
+      <div class="controls">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="Search tools (e.g., watermark, gallery, AI)..."
+          onkeyup="filterTools()"
+        />
+        <button class="filter-btn active" onclick="setCategory('All', this)">All</button>
+        <button class="filter-btn" onclick="setCategory('AI Tool', this)">AI Tools</button>
+        <button class="filter-btn" onclick="setCategory('Web App', this)">Web Apps</button>
+      </div>
+      <div class="grid" id="toolGrid"></div>
+    </section>
+
+    <footer>
+      © 2026 Shubh Tripathi • Static, zero-tracking portfolio. No personal user data is collected or stored.
+    </footer>
+  </div>
+
+  <script>
+    const tools = [
+      {
+        title: "CleanVid Pro",
+        category: "AI Tool",
+        desc: "Browser-based media utility built to detect and remove logos/watermarks from images and videos with simple controls.",
+        tech: "HTML • CSS • JavaScript • Python",
+        link: "https://cleanvid-shubh.netlify.app"
+      },
+      {
+        title: "Class Design Gallery",
+        category: "Web App",
+        desc: "A clean showcase portal where students display graphic design work and instructors track submission status.",
+        tech: "HTML • CSS • JavaScript • Netlify",
+        link: "https://shubhtripathi-gallery.netlify.app"
+      }
+    ];
+
+    let activeCategory = "All";
+    const grid = document.getElementById("toolGrid");
+
+    function renderTools() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = tools.filter(t => {
+        const matchesCat = activeCategory === "All" || t.category === activeCategory;
+        const matchesText =
+          t.title.toLowerCase().includes(q) ||
+          t.category.toLowerCase().includes(q) ||
+          t.desc.toLowerCase().includes(q) ||
+          t.tech.toLowerCase().includes(q);
+        return matchesCat && matchesText;
+      });
+
+      grid.innerHTML = filtered.length
+        ? filtered.map(item => `
+          <div class="card">
+            <div>
+              <div class="tag">${item.category}</div>
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+              <div class="tech-line"><strong>Stack:</strong> ${item.tech}</div>
+            </div>
+            <a href="${item.link}" target="_blank" class="btn">Launch Tool →</a>
+          </div>
+        `).join("")
+        : `<p style="color:#9ca3af;">No matching tools found.</p>`;
+    }
+
+    function filterTools() {
+      renderTools();
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderTools();
+    }
+
+    renderTools();
+  </script>
+</body>
+</html>
